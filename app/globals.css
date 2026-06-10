@@ -1,0 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  body { @apply bg-dt-bg text-dt-text antialiased; font-family: 'DM Sans', sans-serif; }
+  input::placeholder { @apply text-dt-muted; }
+  input:focus { @apply border-dt-accent/50; }
+  ::-webkit-scrollbar { width: 0; }
+}
+
+@layer components {
+  .btn-primary {
+    @apply w-full bg-dt-accent hover:bg-dt-accent/90 active:scale-[.98]
+           disabled:opacity-50 disabled:cursor-not-allowed
+           text-dt-bg font-bold rounded-2xl py-3.5 px-6 text-sm
+           transition-all duration-200 cursor-pointer;
+  }
+  .btn-ghost {
+    @apply w-full bg-dt-s3 hover:border-dt-accent/30 border border-dt-border
+           text-dt-text font-medium rounded-2xl py-3.5 px-6 text-sm
+           transition-all duration-200 flex items-center justify-center gap-3 cursor-pointer;
+  }
+  .input-field {
+    @apply w-full bg-dt-s3 border border-dt-border focus:border-dt-accent/50
+           rounded-2xl px-4 py-3.5 text-sm text-dt-text outline-none transition-colors;
+  }
+  .card { @apply bg-dt-s2 border border-dt-border rounded-3xl; }
+  .label { @apply block text-xs font-semibold text-dt-muted uppercase tracking-wider mb-2; }
+  .error-box { @apply bg-red-500/10 border border-red-500/20 text-red-400 rounded-2xl p-3.5 text-sm; }
+  .success-box { @apply bg-dt-accent/10 border border-dt-accent/20 text-dt-accent rounded-2xl p-3.5 text-sm; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp .4s cubic-bezier(.3,0,.2,1) both; }
